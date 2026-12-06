@@ -89,7 +89,7 @@ If the position begins initially as an hourly position (see above), the benefits
 
 ## **To apply**
 
-Applications are due **December 28, 2026**. Please combine the following items into a single PDF:
+Please combine the following items into a single PDF:
 
 - Cover letter
 - CV
