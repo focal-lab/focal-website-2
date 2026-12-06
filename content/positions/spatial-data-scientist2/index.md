@@ -30,7 +30,7 @@ Recent and forthcoming OFO innovations that are representative of the work the S
 
 ## **Hours, dates, and work location**
 
-The preferred start date range is February-April 2027, but there is potential to accommodate a start date as late as June 2027. The position is 75-100% time, per the Scientist's preference. The initial position term is 1 year, with the intent of extension for additional years pending performance and continued funding availability. The position may be remote or in person (office on the UC Davis campus), per the Scientist's preference.
+The preferred start date range is February-April 2027, but there is potential to accommodate a start date as late as June 2027. The position is 75-100% time, per the Scientist's preference. The initial position term is 1 year, with the possibility of extension for additional years pending performance and continued funding availability. The position may be remote or in person (office on the UC Davis campus), per the Scientist's preference.
 
 Depending on the start date, the Scientist may initially be appointed to an hourly position (with commensurate hourly rate) while the salaried position is finalized. The time worked in the hourly position will not reduce initial 1-year appointment term of the salaried position.
 
