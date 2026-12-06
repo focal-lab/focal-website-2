@@ -1,8 +1,8 @@
 ---
-title: "Spatial Data Scientist"
+title: "Geospatial Vegetation Data Scientist"
 summary:
 
-draft: true
+draft: false
 
 date: 2022-06-01
 show_date: false
@@ -16,17 +16,17 @@ banner:
 
 ---
 
+## **Position overview**
 
-## **Position summary**
-
-The Forest Change Analysis Lab (FOCAL) at UC Davis is recruiting a Spatial Data Scientist to contribute to the lab’s work at the intersection of disturbance ecology, forest mapping, and forest management. The Scientist will develop, validate, and refine analytical workflows and tools to analyze large geospatial datasets from western U.S. forests and will dissemminate results in the form of scientific publications, software releases, data relesases, presentations, and/or workshops. The majority of the Scientist’s work will support the [Open Forest Observatory](https://openforestobservatory.org/), a project enabling ecologists and forest managers to perform rapid forest inventory at the individual tree scale using aerial (e.g., UAV) and ground-based imaging and/or lidar combined with photogrammetry, computer vision, and other image processing technologies. The Scientist will also analyze the resulting data to address previously intractable forest ecology and management questions, particularly around forest recovery following wildfire. Finally, the scientist will support field data collection campaigns from the office and, as skills and interest permit, from the field.
-
-OFO resources are designed to enable the broader forest ecology and forest management communities to rapidly and cost-effectively address key questions that were previously intractable due to the high cost and time required for forest inventory and the extensive technical expertise required to employ emerging technologies to benefit from their efficiencies. Ecology and management questions the FOCAL Lab is addressing using the resulting data center around post-fire tree seed dispersal into burned areas, drivers of post-fire forest recovery across large forest and woodland-chaparral landscapes, and effectiveness of forest fuel reduction treatments in achieving desired conditions.
-
-
-Recent and forthcoming OFO innovations that are representative of the work the Scientist will contribute to include TODO (optimization of UAV-based tree detection [paper], large-scale UAV-based tree mapping and species classification [paper, data], fine-scale landcover mapping and ecological recovery analysis [paper], and the primary OFO software libraries: automating photogrammetry, geospatial predictions from raw UAV images, standardized  interface to diverse computer vision tree detection models, and geospatial dataset registration). 
+The Forest Change Analysis Lab (FOCAL) at UC Davis is recruiting a Geospatial Vegetation Data Scientist to contribute to the lab’s work at the intersection of disturbance ecology, forest mapping, and forest management. The Scientist will develop, validate, and refine analytical workflows and tools to analyze large geospatial datasets from western U.S. forests and will dissemminate results in the form of scientific publications, software releases, data relesases, presentations, and/or workshops. The majority of the Scientist’s work will support the [Open Forest Observatory](https://openforestobservatory.org/), a project enabling ecologists and forest managers to perform rapid forest inventory at the individual tree scale using aerial (e.g., UAV) and ground-based imaging and/or lidar combined with photogrammetry, computer vision, and other image processing technologies. The Scientist will also analyze the resulting data to address forest ecology and management questions, particularly around forest recovery following wildfire. Finally, as skills and interest permit, the scientist will support field data collection campaigns from the office and potentially from the field.
 
 Strong background in reproducible, scripted (Python and/or R), open-source geospatial processing and statistical or machine-learning analysis of large datasets is required. Experience with deep learning for computer vision is desired and will support development and refinement of workflows for tree detection, tree species classification, and semantic segmentation of objects from forest imagery. Software engineering and/or DevOps experience from academic and/or professional appointments is very beneficial. Willingness and ability to coordinate and/or lead field data collection campaigns in remote California forest locations is desired but not required.
+
+## **Open Forest Observatory background**
+
+The OFO is developing [software tools](https://openforestobservatory.org/tools/) and an extensive [open data catalog](https://openforestobservatory.org/data/) to enable the broader forest ecology and forest management communities to rapidly and cost-effectively collect and access forest inventory data. The ultimate goal is to allow users to address questions that were previously intractable due to the high cost and time required for traditional data collection. OFO resources are designed to enable access to powerful new rapid inventory technologies without requiring extensive technical expertise or a large budget. The tools and data are available for anyone to use, and the FOCAL Lab (in which the OFO is housed) is also leveraging the data to address ecological and management questions. Representative questions the lab is addressing include post-fire tree seed dispersal into burned areas, delayed  mortality of overstory trees injured by fire, drivers of post-fire forest recovery across large forest and woodland-chaparral landscapes, and effectiveness of forest fuel reduction treatments in achieving desired conditions.
+
+Recent and forthcoming OFO innovations that are representative of the work the Scientist will contribute to include optimization of UAV-based tree detection [[paper](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13860)], large-scale UAV-based tree mapping and species classification [[paper](https://ecoevorxiv.org/repository/view/13675/), [data](https://openforestobservatory.org/data/drone-composites/)], fine-scale landcover mapping and ecological recovery analysis [[paper](https://ecoevorxiv.org/repository/view/10435/)], and the primary OFO software libraries supporting automated forest inventory: automating photogrammetry ([Automate Metashape](https://github.com/open-forest-observatory/automate-metashape)), geospatial predictions from raw UAV images ([Geograypher](https://github.com/open-forest-observatory/geograypher)), standardized  interface to diverse computer vision tree detection models ([Tree Detection Framework](https://github.com/open-forest-observatory/tree-detection-framework)), and geospatial dataset registration ([Tree Registration and Matching](https://github.com/open-forest-observatory/tree-registration-and-matching)). During 2027, key OFO areas of focus will include supporting under-canopy inventory using 360-degree GoPro imagery; transforming the OFO open data catalog into an interactive web app that supports user data upload and processing; and evaluating/improving tree detection algorithms. OFO work is compute-intensive and relies primarily on academic cloud-computing resources (e.g., [Jetstream2](https://jetstream-cloud.org/index.html), [Open Storage Network](https://www.openstoragenetwork.org/), [National Research Platform](https://nrp.ai/)). If involves use of Linux, Docker, and other DevOps concepts including Kubernetes, S3-based data storage, CI/CD, and workflow orchestration. OFO currently uses [Argo Workflows](https://argoproj.github.io/workflows/) to orchestrate multi-step workflows (e.g., [photogrammetry](https://ofo-argo-docs.netlify.app/), [tree detection and species classification](https://github.com/open-forest-observatory/ofo-argo/tree/main/argo-workflows)) in parallel across many UAV imagery datasets.
 
 ## **Hours, dates, and work location**
 
@@ -36,55 +36,65 @@ Depending on the start date, the Scientist may initially be appointed to an hour
 
 ## **Compensation**
 
-TODO
-- Applicants with a master’s degree: $56,300 - $62,000 depending on experience
-- Applicants with a PhD: $63,000 - $72,000 depending on experience
+- Applicants with a bachelor's degree: $57,000 - $60,700 depending on experience
+- Applicants with a master’s degree: $65,800 - $69,400 depending on experience
+- Applicants with a recent PhD: $71,491 - $79,727 depending on experience
 
-Appliants with a PhD may expect the [UC Postdoc benefits package](https://hr.ucdavis.edu/employees/benefits/post-doc-scholars). Applicants with a bachelor's or master's degree may expect the [UC Full benefits package](https://hr.ucdavis.edu/employees/benefits).
+Appliants with a recent PhD may expect the [UC Postdoc benefits package](https://hr.ucdavis.edu/employees/benefits/post-doc-scholars). Applicants with a bachelor's or master's degree may expect the [UC employee (full) benefits package](https://hr.ucdavis.edu/employees/benefits).
 
 If the position begins initially as an hourly position (see above), the benefits package will begin when the full salaried position term begins.
 
 ## **Primary  duties**
 
+*The Scientist's primary duties will be selected from this list based on qualifications. The Scientist will not be expected to perform all of the duties listed here.*
+
 - In collaboration with the supervisor and other lab members, improve upon existing OFO methodologies and software workflows ([examples](https://openforestobservatory.org/tools/)) for processing aerial and ground-based forest imagery into individual tree-level forest maps, including employing deep learning computer vision models. Specific workflows are likely to include:
   - Geospatial co-registration of datasets collected at different times and/or using different modalities (e.g., drone- and ground-based imaging, lidar, and manual tree inventory data)
   - Detection of regenerating trees in post-fire aerial imagery and/or lidar data
   - Detection of established trees in UAV-derived imagery and 3D models
-  - Shifting data workflows to use open-source photogrammetry such as [WebODM](https://webodm.net/) or [Colmap](https://colmap.github.io/) in place of Agisoft Metashape
-  - Integration of multispectral UAV imagery into the OFO data workflows
-- Calibrate and validate forest mapping workflows by comparing drone-derived forest maps to extensive field-based forest inventory data, including the data in the [OFO Data Catalog](https://openforestobservatory.org/data/). Primary initial focus on tuning and comparing the computer vision and geometric tree detection algorithms supported by the OFO Tree Detection Framework TODO link.
-- Support an upgrade of the OFO Data Catalog TODO link to a more modern, interactive web app
-- Employ high-performance computing and data storage platforms including [Jetstream2](https://jetstream-cloud.org/), Open Storage Network, National Research Platform TODO links, and potentially commercial clouds such as AWS for large analyses and to deploy tools for third-party use. Includes application of R&D DevOps concepts including Linux administration, containerization, Kubernetes, S3-based data storage, CI/CD, and workflow orchestration.
-- Package scripted workflows into user-friendly software libraries
-- Lead the analysis of large geospatial datasets to address ecological research questions, including data processing and statistical and/or machine learning modeling
-- Adapt/refine the analytical approaches developed by the PIs, with potential to incorporate additional questions of interest
+  - Revising data workflows to use open-source photogrammetry such as [WebODM](https://webodm.net/) or [Colmap](https://colmap.github.io/) in place of Agisoft Metashape
+  - Integration of multispectral UAV imagery support into the OFO data workflows
+- Calibrate and validate forest mapping workflows by comparing UAV-derived forest maps to extensive field-based forest inventory data, particularly the data in the [OFO Data Catalog](https://openforestobservatory.org/data/). Primary initial focus on tuning and comparing the computer vision and geometric tree detection algorithms supported by the OFO [Tree Detection Framework](https://github.com/open-forest-observatory/tree-detection-framework).
 - Rigorously document analytical approaches and workflows to facilitate repeatability
+- Incorporate scripted workflows into robust, user-friendly software libraries
+- Develop and improve automated unit and integration tests for OFO software libraries
+- Manually test and validate OFO software libraries and workflows to ensure they are robust to diverse datasets and use cases; improve documentation and user interfaces
+- Implement a backlog of usability and robustness improvements to the OFO software libraries (for examples, see GitHub issues in repositories in the [Open Forest Observatory](https://github.com/open-forest-observatory) organization)
+- Employ high-performance computing and data storage platforms including [Jetstream2](https://jetstream-cloud.org/), Open Storage Network, National Research Platform TODO links, and potentially commercial clouds such as AWS for large analyses and to deploy tools for third-party use. Includes application of R&D DevOps concepts including Linux administration, containerization, Kubernetes, S3-based data storage, CI/CD, and workflow orchestration.
+- Lead the analysis of large geospatial datasets derived from field surveys and OFO data proecessing workflows to address ecological research questions, including statistical and/or machine learning modeling
 - Lead, co-lead, or contribute substantially to the preparation of scientific manuscripts and code and data releases
 - Present results at academic and/or natural resource management conferences
+- In collaboration with the project team, develop and deliver workshops and tutorials to train ecologists and forest managers in the use of OFO tools and workflows
 - In collaboration with the supervisor, develop funding opportunities to further the research goals of the FOCAL Lab
 - Mentor junior lab members in data science tasks
+- As relevant to experience and interest, coordinate and/or lead field data collection campaigns in remote California forest locations
 
-- Documentation
-- Implement a backlog of usability and robustness improvements to the OFO software libraries
+## **Minimum qualifications**
 
- ## **Minimum qualifications**
-
-- Master’s degree in ecology, remote sensing, computer science, or related field
-- Proficiency with data processing and statistical modeling in R and/or Python
-- Proficiency with scripted geospatial analysis in R (e.g., using the ‘terra’, and ‘sf’ packages)
-- Experience working with very large empirical (tabular) and geospatial vector and raster datasets
-- Experience collaborating via GitHub or equivalent
-
+- Bachelor's, Master’s, or Ph.D. in ecology, remote sensing, computer science, robotics, or related field (areas of focus will be tailored to the selected candidate's level of education and experience)
+- Proficiency with data processing and ML modeling in Python
+- Proficiency with scripted geospatial analysis in Python
+- Experience working with very large tabular datasets and with geospatial vector and raster datasets
+- Experience collaborating on software and analysis code via GitHub or equivalent
 
 ## **Desired qualifications**
 
+- Experience with deep learning for computer vision, including model training and evaluation
+- Experience with photogrammetry and/or lidar data processing
 - Understanding of and interest in forest ecology and disturbance ecology concepts
-- Experience developing interactive websites and web applications
+- Experience with DevOps concepts including Linux administration, containerization, Kubernetes, S3-based data storage, CI/CD, and workflow orchestration
 - Evidence of ability to publish research results in peer-reviewed journals
-
+- Evidence of ability to present research results and/or tools at conferences and workshops
+- Experience performing and/or managing multi-day field data collection campaigns involving camping in remote forest locations without facilities
 
 ## **To apply**
 
-*Application review began on December 9, 2022. We expect to make an offer to an applicant in the initial pool. However, we can accept additional inquiries or applications in case we return to the applicant pool.* Please combine a cover letter (including preferred start date), CV, and contact information for three references into a single PDF and email to Derek Young, djyoung@ucdavis.edu, and Phil van Mantgem, pvanmantgem@usgs.gov. Use the following subject line: Spatial Data Scientist.
+Please combine the following items into a single PDF:
+
+- Cover letter
+- CV
+- Unofficial transcripts for degree programs completed within the last 5 years
+
+Please submit this document, along with contact information for 2-3 references and your preferred start date, via [this Google form](https://forms.gle/3G1uiKD65GpLQaGm7).
 
 <br>
