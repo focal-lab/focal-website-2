@@ -67,10 +67,10 @@ If the position begins initially as an hourly position (see above), the benefits
 
 - Experience with deep learning for computer vision, including model training and evaluation
 - Experience with photogrammetry and/or lidar data processing
-- Understanding of and interest in forest ecology and disturbance ecology concepts
 - Experience with DevOps concepts including Linux administration, containerization, Kubernetes, S3-based data storage, CI/CD, and workflow orchestration
 - Evidence of ability to publish research results in peer-reviewed journals
 - Evidence of ability to present research results and/or tools at conferences and workshops
+- Understanding of and interest in forest ecology and disturbance ecology concepts
 - Experience performing and/or managing multi-day field data collection campaigns involving camping in remote forest locations without facilities
 
 ## **To apply**
