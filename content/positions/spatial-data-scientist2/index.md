@@ -4,7 +4,7 @@ summary:
 
 draft: false
 
-date: 2022-06-01
+date: 2026-12-10
 show_date: false
 profile: false
 image:
@@ -40,7 +40,7 @@ If the position begins initially as an hourly position (see above), the benefits
 
 ## **Representative duties**
 
-*The Scientist's primary duties will be selected from this list based on qualifications.*
+*The Scientist's primary duties will be selected from this list and other related duties based on qualifications.*
 
 - In collaboration with the supervisor and other lab members, improve upon existing OFO methodologies and software workflows ([examples](https://openforestobservatory.org/tools/)) for processing aerial and ground-based forest imagery into individual tree-level forest maps. Representative efforts include:
   - Geospatial co-registration of datasets collected at different times and/or using different modalities (e.g., drone- and ground-based imaging, lidar, and manual tree inventory data)
