@@ -74,7 +74,7 @@ For interested applicants with the necessary **additional qualifications**, this
 
 ## Data scientist positions
 
-- We anticipate potentially recruiting a forest imaging data scientist by May 2027. If you are interested in being notified if/when a position is announced, [contact us](/#contact).
+- [Geospatial Vegetation Data Scientist](/positions/spatial-data-scientist/)
 
 ## UCD undergrad student positions
 
