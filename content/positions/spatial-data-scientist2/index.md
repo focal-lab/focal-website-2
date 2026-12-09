@@ -86,7 +86,9 @@ Please prepare the following additional information:
 - Contact information for 2-3 references
 - Preferred start date
   
-Please submit this information and the PDF via [this Google form](https://forms.gle/3G1uiKD65GpLQaGm7) by **December 28, 2026**.
+Please submit this information and the PDF via [this Google form](https://forms.gle/3G1uiKD65GpLQaGm7).
+
+Application review will begin on **December 28, 2026** and will continue until the position is filled (no later than January 31, 2027).
 
 ## **Open Forest Observatory background**
 
