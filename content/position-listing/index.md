@@ -74,7 +74,7 @@ For interested applicants with the necessary **additional qualifications**, this
 
 ## Data scientist positions
 
-- [Geospatial Vegetation Data Scientist](/positions/spatial-data-scientist/)
+- [Geospatial Vegetation Data Scientist](/positions/geospatial-data-scientist/)
 
 ## UCD undergrad student positions
 
