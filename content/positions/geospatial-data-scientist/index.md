@@ -51,7 +51,7 @@ If the position begins initially as an hourly position (see above), the benefits
 - Incorporate scripted workflows into robust, user-friendly software libraries and rigorously document them to facilitate repeatability
 - Manually test and validate OFO software libraries and workflows to ensure they are robust to diverse datasets and use cases; improve documentation and user interfaces
 - Lead, co-lead, or contribute substantially to the preparation of scientific manuscripts and code and data releases
-- In collaboration with the project team, develop and deliver workshops and tutorials to train ecologists and forest managers in the use of OFO tools and workflows
+- In collaboration with the project team, develop and deliver workshops and tutorials ([examples](https://docs.openforestobservatory.org/tutorials/)) to train ecologists and forest managers in the use of OFO tools and workflows
 - Mentor junior lab members in data science tasks
 - As relevant to experience and interest, coordinate and/or lead field data collection campaigns in remote California forest locations
 
