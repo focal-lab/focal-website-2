@@ -8,6 +8,7 @@ date: 2026-12-09
 show_date: false
 profile: false
 image:
+  filename: featured.png
   focal_point: ''
   preview_only: true
 
