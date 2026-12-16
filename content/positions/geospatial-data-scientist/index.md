@@ -58,7 +58,6 @@ If the position begins initially as an hourly position (see above), the benefits
 
 ## **Minimum qualifications**
 
-- Authorization to work in the U.S.
 - Bachelor's, Master’s, or Ph.D. in ecology, remote sensing, computer science, robotics, or related field (areas of focus will be tailored to the selected candidate's education and experience)
 - Proficiency with data processing and ML modeling in Python
 - Proficiency with scripted geospatial analysis in Python
