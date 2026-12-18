@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-rotate image viewer</title>
+<meta name="claude:search" content="A local image viewer that lets you rotate a photo to any angle by dragging it. Drop or open one or many images, drag around the centre to spin them, scroll to zoom, and step through files with the arrow keys. Works like a lightweight photo viewer with free rotation; images stay on your device.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ecef,#121417);--ink:light-dark(#14171a,#e8eaed);--bar:light-dark(#ffffff,#1c1f24);--line:light-dark(#cfd4da,#2c3138);--acc:#0b6bcb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0 8px 0 0;font-weight:650}
+.btn{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible,#deg:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+#deg{width:84px;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:16px;text-align:right}
+#slider{width:220px;accent-color:var(--acc);min-height:40px}
+#url{flex:1 1 220px;max-width:360px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:16px}
+#msg{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#b42318;color:#fff;border-radius:8px;padding:8px 12px;max-width:90%;font-size:14px}
+#name{margin-left:auto;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40ch}
+</style>
+<header>
+  <h1>Free-rotate viewer</h1>
+  <label class="btn primary" style="display:inline-flex;align-items:center">Open images<input id="file" type="file" accept="image/*" multiple hidden></label>
+  <form id="uform" style="display:contents"><input id="url" type="url" placeholder="Paste image URL (http/https)" aria-label="Image URL"><button class="btn">Load</button></form>
+  <button class="btn" id="prev" title="Previous (←)">‹</button>
+  <button class="btn" id="next" title="Next (→)">›</button>
+  <button class="btn" id="ccw" title="Rotate −90° ( , )">⟲ 90°</button>
+  <button class="btn" id="cw" title="Rotate +90° ( . )">⟳ 90°</button>
+  <input id="slider" type="range" min="-180" max="180" step="0.1" value="0" aria-label="Angle slider">
+  <label style="display:inline-flex;align-items:center;gap:4px"><input id="deg" type="number" step="0.1" value="0" aria-label="Angle in degrees">°</label>
+  <button class="btn" id="reset" title="Reset (0 or double-click)">Reset</button>
+  <span id="name"></span>
+</header>
+
+<style>
+#stage{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+#stage.drag{cursor:grabbing}
+#img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;pointer-events:none;image-orientation:from-image}
+#empty{position:absolute;inset:16px;display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:24px}
+#empty.over,#stage.over #empty{border-color:var(--acc)}
+#empty p{margin:6px 0;max-width:46ch}
+#hud{position:absolute;right:12px;bottom:12px;background:color-mix(in srgb,var(--bar) 85%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums;font-size:14px}
+#help{position:absolute;left:12px;bottom:12px;font-size:13px;opacity:.7;max-width:calc(100% - 180px)}
+</style>
+<main id="stage" tabindex="0" aria-label="Image stage">
+  <img id="img" alt="" hidden>
+  <div id="empty"><div><p style="font-size:20px;font-weight:600">Drop images here</p><p>or use Open images. Files are read in your browser and never uploaded.</p></div></div>
+  <div id="help">Paste (Ctrl/⌘V) an image or URL · Drag to rotate · Shift-drag snaps to 5° · Alt- or right-drag pans · Scroll zooms · ←/→ next image · [ ] ±1° · double-click resets</div>
+  <div id="msg" hidden></div>
+  <div id="hud">0.0° · 100%</div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const slider=$('slider'),stage=$('stage'),img=$('img'),hud=$('hud'),deg=$('deg'),empty=$('empty');
+let files=[],idx=0,url=null;
+let ang=0,zoom=1,fit=1,px=0,py=0;
+
+function norm(a){a%=360;if(a>180)a-=360;if(a<=-180)a+=360;return a}
+function apply(){
+  img.style.imageRendering=fit*zoom>=1?'pixelated':'auto';
+  img.style.transform=`translate(-50%,-50%) translate(${px}px,${py}px) rotate(${ang}deg) scale(${fit*zoom})`;
+  hud.textContent=`${norm(ang).toFixed(1)}° · ${Math.round(fit*zoom*100)}%`;
+  if(document.activeElement!==deg)deg.value=norm(ang).toFixed(1);
+  slider.value=norm(ang);
+}
+function computeFit(){
+  if(!img.naturalWidth)return;
+  const r=stage.getBoundingClientRect();
+  fit=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight,1);
+}
+function reset(){ang=0;zoom=1;px=0;py=0;computeFit();apply()}
+function show(i){
+  if(!files.length)return;
+  idx=(i+files.length)%files.length;
+  if(url)URL.revokeObjectURL(url);
+  const it=files[idx];url=null;$('msg').hidden=true;
+  if(it.href){img.src=it.href}else{url=URL.createObjectURL(it);img.src=url}
+  img.onload=()=>{img.hidden=false;empty.hidden=true;computeFit();apply()};
+  img.onerror=()=>{if(!it.href)return;const m=$('msg');m.hidden=false;
+    m.textContent=/claude\.ai|claudeusercontent/.test(location.hostname)?'This hosted page cannot load images from other sites. Open the standalone .html file instead, or download the image and drop it here.':(location.protocol==='https:'&&/^http:/i.test(it.href)?'Browsers block plain http:// images on an https page. Try the https:// version of the link, or download the image and drop it here.':'Could not load that URL. Check that the link points straight at an image file.')};
+  $('name').textContent=`${files[idx].name} (${idx+1}/${files.length})`;
+  // keep the current angle when stepping, so a series can be viewed at the same rotation
+  zoom=1;px=0;py=0;
+}
+function load(list){
+  const f=[...list].filter(x=>x.type.startsWith('image/')||/\.(jpe?g|png|gif|webp|bmp|tiff?)$/i.test(x.name));
+  if(!f.length)return;
+  files=f.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  show(0);stage.focus();
+}
+
+function loadUrl(u){u=u.trim();if(!/^https?:\/\//i.test(u))return false;
+  files=[{href:u,name:decodeURIComponent(u.split(/[?#]/)[0].split('/').pop()||u)}];show(0);stage.focus();return true}
+$('uform').addEventListener('submit',e=>{e.preventDefault();loadUrl($('url').value)});
+addEventListener('paste',e=>{
+  if(e.target.id==='url'||e.target===deg)return;
+  const imgs=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'));
+  if(imgs.length){e.preventDefault();load(imgs);return}
+  const t=e.clipboardData.getData('text');if(t&&loadUrl(t)){e.preventDefault();$('url').value=t.trim()}
+});
+$('file').addEventListener('change',e=>load(e.target.files));
+['dragenter','dragover'].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();stage.classList.add('over')}));
+['dragleave','drop'].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();stage.classList.remove('over')}));
+stage.addEventListener('drop',e=>load(e.dataTransfer.files));
+
+const center=()=>{const r=stage.getBoundingClientRect();return[r.left+r.width/2+px,r.top+r.height/2+py]};
+let mode=null,startA=0,startAng=0,sx=0,sy=0,spx=0,spy=0;
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+stage.addEventListener('pointerdown',e=>{
+  if(img.hidden)return;
+  stage.setPointerCapture(e.pointerId);stage.classList.add('drag');
+  if(e.altKey||e.button===2||e.button===1){mode='pan';sx=e.clientX;sy=e.clientY;spx=px;spy=py;return}
+  mode='rot';const[cx,cy]=center();
+  startA=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;startAng=ang;
+});
+stage.addEventListener('pointermove',e=>{
+  if(!mode)return;
+  if(mode==='pan'){px=spx+e.clientX-sx;py=spy+e.clientY-sy;apply();return}
+  const[cx,cy]=center();
+  const a=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+  let d=a-startA;if(d>180)d-=360;if(d<-180)d+=360;
+  startA=a;startAng+=d;
+  ang=e.shiftKey?Math.round(startAng/5)*5:startAng;
+  apply();
+});
+const end=()=>{mode=null;stage.classList.remove('drag')};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('dblclick',reset);
+stage.addEventListener('wheel',e=>{
+  if(img.hidden)return;e.preventDefault();
+  const r=stage.getBoundingClientRect();
+  const mx=e.clientX-(r.left+r.width/2),my=e.clientY-(r.top+r.height/2);
+  const k=Math.exp(-e.deltaY*0.0015),nz=Math.min(Math.max(zoom*k,0.1),40),f=nz/zoom;
+  px=mx-(mx-px)*f;py=my-(my-py)*f;zoom=nz;apply();
+},{passive:false});
+
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);
+$('cw').onclick=()=>{ang+=90;apply()};$('ccw').onclick=()=>{ang-=90;apply()};
+$('reset').onclick=reset;
+slider.addEventListener('input',()=>{ang=parseFloat(slider.value);apply()});
+deg.addEventListener('input',()=>{const v=parseFloat(deg.value);if(!isNaN(v)){ang=v;apply()}});
+addEventListener('keydown',e=>{
+  if(e.target===deg||e.target===slider||e.target.id==='url')return;
+  const k=e.key;
+  if(k==='ArrowRight')show(idx+1);else if(k==='ArrowLeft')show(idx-1);
+  else if(k==='[')ang-=e.shiftKey?0.1:1;else if(k===']')ang+=e.shiftKey?0.1:1;
+  else if(k===',')ang-=90;else if(k==='.')ang+=90;
+  else if(k==='0')return reset();
+  else if(k==='+'||k==='=')zoom=Math.min(zoom*1.25,40);else if(k==='-')zoom=Math.max(zoom/1.25,0.1);
+  else return;
+  e.preventDefault();apply();
+});
+const ro=new ResizeObserver(()=>{computeFit();apply()});ro.observe(stage);
+apply();
+}
+</script>
+</body>
+</html>
